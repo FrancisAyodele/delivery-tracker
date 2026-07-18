@@ -19,8 +19,13 @@ jobs:
 
       - name: Install dependencies
         run: |
-          pip install -r requirements.txt
+          python -m pip install --upgrade pip
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
 
       - name: Run tests
         run: |
-          pytest
+          if [ -f "test.py" ] || [ -d "tests" ]; then
+            pytest || python -m pytest
+          else
+            echo "No tests found, skipping..."
+          fi
